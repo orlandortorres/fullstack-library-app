@@ -1,0 +1,47 @@
+@if (mensaje()) {
+  <div class="mensaje">{{ mensaje() }}</div>
+}
+
+@if (libro(); as p) {
+  <div class="tarjeta">
+    <h2>{{ p.titulo }}</h2>
+    <p>{{ p.autor }}</p>
+    <p><strong>Año:</strong> {{ p.anio }} &nbsp;
+       <strong>Existencia:</strong> {{ p.existencia }}</p>
+    <a class="boton secundario" routerLink="/libros">Volver</a>
+  </div>
+
+  <div class="tarjeta">
+    <h3>Reseñas ({{ resenas().length }})</h3>
+    @for (r of resenas(); track r._id) {
+      <div class="resena">
+        <span class="estrellas">{{ estrellas(r.calificacion) }}</span>
+        <strong>{{ r.socio }}</strong> - {{ r.fecha | date:'short' }}
+        <p>{{ r.comentario }}</p>
+        <button class="boton peligro" (click)="eliminarResena(r)">Eliminar</button>
+      </div>
+    } @empty {
+      <p>Este libro aún no tiene reseñas.</p>
+    }
+  </div>
+
+  <div class="tarjeta">
+    <h3>Escribir una reseña</h3>
+    <form #f="ngForm" (ngSubmit)="agregarResena()">
+      <label for="socio">Su nombre</label>
+      <input id="socio" name="socio" [(ngModel)]="nueva.socio" required>
+
+      <label for="calificacion">Calificación</label>
+      <select id="calificacion" name="calificacion" [(ngModel)]="nueva.calificacion">
+        @for (n of opciones; track n) {
+          <option [ngValue]="n">{{ estrellas(n) }}</option>
+        }
+      </select>
+
+      <label for="comentario">Comentario</label>
+      <textarea id="comentario" name="comentario" rows="3" [(ngModel)]="nueva.comentario" required></textarea>
+
+      <p><button class="boton" type="submit" [disabled]="!f.valid">Publicar reseña</button></p>
+    </form>
+  </div>
+}

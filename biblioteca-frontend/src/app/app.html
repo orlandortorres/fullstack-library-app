@@ -1,0 +1,10 @@
+<nav class="barra">
+  <h1>Biblioteca Web</h1>
+  <a routerLink="/libros" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Libros</a>
+  <a routerLink="/libros/nuevo" routerLinkActive="activo">Nuevo libro</a>
+  <a routerLink="/bitacora" routerLinkActive="activo">Bitácora</a>
+</nav>
+
+<main class="contenido">
+  <router-outlet />
+</main>

@@ -1,0 +1,31 @@
+<div class="tarjeta">
+  <h2>Libros</h2>
+
+  @if (mensaje()) {
+    <div class="mensaje">{{ mensaje() }}</div>
+  }
+
+  <table>
+    <thead>
+      <tr><th>Id</th><th>Título</th><th>Autor</th><th>Año</th><th>Existencia</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      @for (p of libros(); track p.id) {
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.titulo }}</td>
+          <td>{{ p.autor }}</td>
+          <td>{{ p.anio }}</td>
+          <td>{{ p.existencia }}</td>
+          <td class="acciones">
+            <a class="boton" [routerLink]="['/libros', p.id]">Ver</a>
+            <a class="boton secundario" [routerLink]="['/libros', p.id, 'editar']">Editar</a>
+            <button class="boton peligro" (click)="eliminar(p)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6">No hay libros registrados.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
